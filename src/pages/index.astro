@@ -1,0 +1,950 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import FloatingBackground from "../components/FloatingBackground.astro";
+
+const skillTools = [
+  {
+    name: "Photoshop",
+    label: "Image Editing",
+    src: "https://cdn.b12.io/client_media/TYuO8o08/3dff7e72-2865-11f1-a9ed-0242ac110002-1ysaGUoqYdQZ4tPCO7a7e.jpg",
+  },
+  {
+    name: "Illustrator",
+    label: "Logo Design",
+    src: "https://cdn.b12.io/client_media/TYuO8o08/3e453101-2865-11f1-a8a3-0242ac110002-dWhfjtgUWB8khvRjyjful.jpg",
+  },
+  {
+    name: "Figma",
+    label: "UI Design",
+    src: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
+  },
+  {
+    name: "Canva",
+    label: "Social Media",
+    src: "https://cdn.b12.io/client_media/TYuO8o08/3deaa46c-2865-11f1-af81-0242ac110002-xbhzjjQBshhdxj4ChvDiw.jpg",
+  },
+  {
+    name: "Premiere Pro",
+    label: "Video Editing",
+    src: "https://cdn.b12.io/client_media/TYuO8o08/3dd01225-2865-11f1-bced-0242ac110002-03anGr6PmHFjpNaiuKXJu.jpg",
+  },
+  {
+    name: "Lightroom",
+    label: "Photo Editing",
+    src: "https://cdn.b12.io/client_media/TYuO8o08/3ddc01b4-2865-11f1-934a-0242ac110002-PsAgeMDt9pINxrRgMOhre.jpg",
+  },
+];
+
+const services = [
+  {
+    title: "Social Media Design",
+    description:
+      "Create eye-catching social media content tailored to your brand's voice. From Instagram posts to stories, I design visuals that engage and convert.",
+    icon: "https://cdn.b12.io/client_media/TYuO8o08/3deaa46c-2865-11f1-af81-0242ac110002-xbhzjjQBshhdxj4ChvDiw.jpg",
+  },
+  {
+    title: "Brand Identity",
+    description:
+      "Build a cohesive brand presence with logo design, color palettes, and brand guidelines that reflect your company's values and vision.",
+    icon: "https://cdn.b12.io/client_media/TYuO8o08/ac4e7dd7-2866-11f1-8c98-0242ac110002-K6Iuu8nzHVfm6WwGVZjrt.jpg",
+  },
+  {
+    title: "Logo Design",
+    description:
+      "Craft memorable logos that stand out. Whether minimalist or bold, I create logos that become the face of your brand.",
+    icon: "https://cdn.b12.io/client_media/TYuO8o08/3e453101-2865-11f1-a8a3-0242ac110002-dWhfjtgUWB8khvRjyjful.jpg",
+  },
+  {
+    title: "Posters & Print",
+    description:
+      "Design impactful posters and print materials that capture attention and communicate your message effectively.",
+    icon: "https://cdn.b12.io/client_media/TYuO8o08/ac558150-2866-11f1-880c-0242ac110002-cVfwxloT3nXqJ_Xg94F5A.jpg",
+  },
+];
+
+const featuredDesigns = [
+  {
+    title: "Kiran Chemjong",
+    subtitle: "Athlete Profile Design",
+    image: "/images/kiran-chemjong.jpg",
+    alt: "Kiran Chemjong profile design",
+    imageClass: "object-contain object-center",
+  },
+  {
+    title: "Nepal vs Sri Lanka",
+    subtitle: "Match Poster Design",
+    image: "/images/nepal-vs-sri-lanka.jpg",
+    alt: "Nepal vs Sri Lanka football poster design",
+    imageClass: "object-cover object-center scale-[1.08]",
+  },
+];
+
+const quickLinks = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/creationanup/",
+    icon: "https://cdn.simpleicons.org/instagram/ffffff",
+    bg: "from-[#f58529]/80 via-[#dd2a7b]/80 to-[#8134af]/80",
+  },
+  {
+    name: "Behance",
+    href: "https://www.behance.net/anupcreation8",
+    icon: "https://cdn.simpleicons.org/behance/ffffff",
+    bg: "from-[#1769ff]/80 to-[#0047ff]/80",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/anup-creation-38788625a/",
+    bg: "from-[#0a66c2]/80 to-[#004182]/80",
+    iconSvg:
+      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38a1.56 1.56 0 0 1 0 3.12ZM5.5 18.5h2.88V9.64H5.5V18.5Zm4.69 0h2.87v-4.94c0-1.3.25-2.56 1.86-2.56 1.58 0 1.6 1.48 1.6 2.65v4.85h2.88v-5.44c0-2.68-.58-4.74-3.7-4.74-1.5 0-2.5.83-2.91 1.61h-.04V9.64h-2.76c.04.73 0 8.86 0 8.86Z"/></svg>',
+    iconClass: "h-4.5 w-4.5",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/anupcreation8",
+    icon: "https://cdn.simpleicons.org/facebook/ffffff",
+    bg: "from-[#1877f2]/80 to-[#0d5fd3]/80",
+    iconClass: "h-4.5 w-4.5 object-contain",
+  },
+];
+
+const portfolioItems = [
+  {
+    id: "instagram",
+    title: "Instagram Posts",
+    category: "Social Media Design",
+    image:
+      "https://cdn.b12.io/client_media/TYuO8o08/e11c701e-2851-11f1-b970-0242ac110002-umJcvtPgJHOpxA2UNPTOc.jpg",
+    relatedImages: [
+      "https://cdn.b12.io/client_media/TYuO8o08/e11c701e-2851-11f1-b970-0242ac110002-umJcvtPgJHOpxA2UNPTOc.jpg",
+      // Add more related URLs here
+    ],
+  },
+  {
+    id: "branding",
+    title: "Brand Identity",
+    category: "Complete Branding System",
+    image:
+      "https://cdn.b12.io/client_media/TYuO8o08/e1204b2b-2851-11f1-9426-0242ac110002-uTXTAamV8zNVeJDzKKavP.pjpg",
+    relatedImages: [
+      "https://cdn.b12.io/client_media/TYuO8o08/e1204b2b-2851-11f1-9426-0242ac110002-uTXTAamV8zNVeJDzKKavP.jpg",
+    ],
+  },
+  // ... Add the other 4 items here following the same pattern
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Anup Creation – Graphic Designer Portfolio</title>
+    <meta
+      name="description"
+      content="Professional portfolio of Anup Creation, graphic designer specializing in branding, social media design, and visual storytelling with 4+ years experience."
+    />
+  </head>
+
+  <body class="text-white" style="position: relative; z-index: 10;">
+    <FloatingBackground opacity={0.14} />
+    <Header />
+    <div class="background-icons">
+      <img src="/public/images/ae.webp" class="floating-icon icon-1" alt="design icon" />
+      <img src="/public/images/ps.webp" class="floating-icon icon-3" alt="pencil icon" />
+      <img src="/public/images/ai.webp" class="floating-icon icon-4" alt="pencil icon" />
+      <img src="/public/images/pr.webp" class="floating-icon icon-5" alt="pencil icon" />
+      <img src="/public/images/da.webp" class="floating-icon icon-2" alt="design icon" />
+    </div>
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="relative flex min-h-[auto] items-center overflow-hidden px-3 pb-10 pt-24 sm:px-4 sm:pb-12"
+    >
+      <div class="absolute inset-0 opacity-100">
+        <div
+          class="absolute inset-0"
+          style="background-image: radial-gradient(circle at 20% 20%, rgba(88, 216, 255, 0.22) 0%, transparent 32%), radial-gradient(circle at 78% 76%, rgba(103, 247, 207, 0.18) 0%, transparent 28%), radial-gradient(circle at 45% 100%, rgba(66, 124, 255, 0.18) 0%, transparent 34%);"
+        >
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto w-full px-2 sm:px-4 relative z-10">
+        <div
+          class="mb-5 flex flex-wrap items-center justify-center gap-3 sm:mb-6 sm:gap-4 md:justify-start"
+        >
+          {
+            quickLinks.map((link) => (
+              <a
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  link.href.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                aria-label={link.name}
+                class={`group flex h-9 w-11 items-center justify-center rounded-lg bg-gradient-to-br ${link.bg} shadow-[0_10px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:shadow-[0_14px_28px_rgba(0,0,0,0.26)] sm:h-10 sm:w-12 sm:rounded-xl`}
+              >
+                {link.iconSvg ? (
+                  <span
+                    class={`${link.iconClass ?? "h-4.5 w-4.5"} opacity-95 transition-transform duration-300 group-hover:scale-110`}
+                    set:html={link.iconSvg}
+                  />
+                ) : (
+                  <img
+                    src={link.icon}
+                    alt={link.name}
+                    class={`${link.iconClass ?? "h-4.5 w-4.5 object-contain"} opacity-95 transition-transform duration-300 group-hover:scale-110`}
+                    loading="lazy"
+                  />
+                )}
+              </a>
+            ))
+          }
+        </div>
+
+        <div
+          class="grid items-center gap-6 rounded-[1.6rem] border border-white/20 bg-white/10 px-4 py-5 shadow-[0_30px_140px_rgba(38,15,104,0.32),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[22px] sm:px-5 sm:py-6 md:grid-cols-2 md:gap-12 md:rounded-[2.25rem] md:px-10 md:py-12"
+        >
+          <!-- Left Content -->
+          <div class="space-y-5 animate-fade-in sm:space-y-6">
+            <div>
+              <h1
+                class="mb-2 text-3xl leading-tight font-bold text-white sm:text-5xl md:text-7xl"
+                style="background: linear-gradient(135deg, #ffffff, #f9d0ff 40%, #8cf1ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+              >
+                Design That Stands Out
+              </h1>
+              <p class="text-lg font-semibold text-[#e9d7ff] sm:text-2xl">
+                Graphic Designer
+              </p>
+            </div>
+
+            <p class="text-sm text-white/68 sm:text-lg">
+              Anup Creation – Graphic Designer
+            </p>
+
+            <p
+              class="max-w-md text-sm leading-relaxed text-white/82 sm:text-base"
+            >
+              With 4+ years of experience, I'm passionate about visual
+              storytelling and creating compelling brand identities that
+              resonate with audiences. Let's bring your vision to life.
+            </p>
+
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4 sm:pt-4">
+              <a
+                href="#gallery"
+                class="rounded-xl border border-white/25 bg-white/16 px-5 py-3 text-center text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_18px_35px_rgba(96,77,255,0.22)] transition-all hover:-translate-y-1 hover:bg-white/22 sm:px-8 sm:text-base"
+              >
+                View Work
+              </a>
+              <a
+                href="/CV-Anup.pdf"
+                download
+                class="rounded-xl border border-white/18 bg-white/8 px-5 py-3 text-center text-sm font-bold text-white/95 backdrop-blur-md transition-all hover:-translate-y-1 hover:bg-white/14 sm:px-8 sm:text-base"
+              >
+                Download CV
+              </a>
+            </div>
+          </div>
+
+          <!-- Right - Profile Image -->
+          <div
+            class="relative order-first flex h-64 items-center justify-center animate-fade-in-right sm:h-80 md:order-none md:h-full"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-transparent rounded-3xl blur-2xl"
+            >
+            </div>
+            <div
+              class="relative h-56 w-44 overflow-hidden rounded-[1.6rem] border border-white/18 bg-white/10 p-2 shadow-[0_40px_110px_rgba(45,15,120,0.45)] transition-all hover:-translate-y-2 hover:rotate-1 sm:h-80 sm:w-64 sm:rounded-[2rem]"
+            >
+              <div
+                class="h-full w-full overflow-hidden rounded-[1.5rem] border border-cyan-200/20"
+              >
+                <img
+                  src="https://cdn.b12.io/client_media/TYuO8o08/525d8dc7-2855-11f1-8e89-0242ac110002-jpg-regular_image.jpeg"
+                  alt="Anup Parajuli"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="px-4 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4">
+        <div class="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
+          <div class="scroll-animate">
+            <h2
+              class="mb-5 text-3xl font-bold text-[#f8f4ff] sm:text-4xl md:text-5xl"
+            >
+              Hello
+            </h2>
+            <div class="space-y-4 text-sm text-white/80 sm:text-base">
+              <p>
+                I'm a graphic designer with a passion for creating meaningful
+                visual experiences. With a Bachelor's degree in Computer
+                Application (BCA) and 4+ years of professional experience, I've
+                honed my skills in crafting compelling brand identities and
+                visual content.
+              </p>
+              <p>
+                My journey in design has been marked by collaboration with
+                diverse clients from startups to established agencies where I've
+                learned that great design is about understanding the client's
+                vision and translating it into visual excellence.
+              </p>
+              <p>
+                I specialize in brand identity, social media design, and visual
+                storytelling, always with an emphasis on creating designs that
+                are not just beautiful, but strategically sound and effective.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="rounded-[1.5rem] border border-white/10 bg-white/7 p-6 space-y-5 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.28)] scroll-animate scroll-animate-delay-1 sm:rounded-[1.75rem] sm:p-8 sm:space-y-6"
+          >
+            <div class="space-y-2">
+              <p
+                class="text-sm font-bold uppercase tracking-widest text-[#cff7ff]"
+              >
+                Experience
+              </p>
+              <p class="text-4xl font-bold text-white">4+</p>
+              <p class="text-white/64">Years in Design</p>
+            </div>
+            <div class="h-px bg-white/10"></div>
+            <div class="space-y-2">
+              <p
+                class="text-sm font-bold uppercase tracking-widest text-[#cff7ff]"
+              >
+                Projects
+              </p>
+              <p class="text-4xl font-bold text-white">50+</p>
+              <p class="text-white/64">Completed Successfully</p>
+            </div>
+            <div class="h-px bg-white/10"></div>
+            <div class="space-y-2">
+              <p
+                class="text-sm font-bold uppercase tracking-widest text-[#cff7ff]"
+              >
+                Clients
+              </p>
+              <p class="text-4xl font-bold text-white">20+</p>
+              <p class="text-white/64">Satisfied Partners</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Designs -->
+    <section id="featured" class="px-4 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4">
+        <div class="mb-10 text-center sm:mb-12">
+          <p
+            class="text-sm font-bold uppercase tracking-[0.3em] text-[#cff7ff] mb-4"
+          >
+            Highlighted Work
+          </p>
+          <h2 class="text-3xl font-bold text-[#f8f4ff] sm:text-4xl md:text-5xl">
+            Featured Designs
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-sm text-white/72 sm:text-base">
+            These two visuals are presented as standout pieces in the portfolio.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 md:gap-8">
+          {
+            featuredDesigns.map((design, index) => (
+              <div
+                class={`group rounded-[1.5rem] border ${index === 0 ? "border-red-300/30" : "border-cyan-200/30"} bg-white/8 p-2.5 backdrop-blur-xl shadow-[0_24px_70px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(0,0,0,0.34)] sm:rounded-[2rem] sm:p-3`}
+              >
+                <div class="aspect-[4/3] overflow-hidden rounded-[1.2rem] sm:rounded-[1.5rem]">
+                  <img
+                    src={design.image}
+                    alt={design.alt}
+                    class={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${design.imageClass}`}
+                  />
+                </div>
+                <div class="flex flex-col items-start gap-3 px-2 pb-2 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <div>
+                    <p class="text-lg font-bold text-[#f8f4ff] sm:text-2xl">
+                      {design.title}
+                    </p>
+                    <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/60 sm:text-sm">
+                      {design.subtitle}
+                    </p>
+                  </div>
+                  <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/80 sm:px-4 sm:py-2 sm:text-xs">
+                    Featured
+                  </span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+    <section id="gallery" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="mb-12 text-center text-4xl font-bold text-[#f8f4ff] md:text-5xl"
+        >
+          Portfolio Gallery
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="portfolio-card group relative h-80 cursor-pointer scroll-animate rounded-[1.75rem] border border-white/10 bg-white/7 p-2 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.26)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[-1deg] hover:border-cyan-200/30"
+            data-title="Instagram Posts"
+            data-images='[
+             "https://cdn.b12.io/client_media/TYuO8o08/e11c701e-2851-11f1-b970-0242ac110002-umJcvtPgJHOpxA2UNPTOc.jpg",
+             "/public/images/kiran-chemjong.jpg",
+             "https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=800&q=80",
+             "https://images.unsplash.com/photo-1432888622747-4eb9a8f2c20a?w=800&q=80"
+           ]'
+          >
+            <img
+              src="https://cdn.b12.io/client_media/TYuO8o08/e11c701e-2851-11f1-b970-0242ac110002-umJcvtPgJHOpxA2UNPTOc.jpg"
+              alt="Instagram Posts"
+              class="w-full h-full rounded-[1.25rem] object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6"
+            >
+              <div>
+                <p class="text-lg font-bold text-[#f8f4ff]">
+                  Instagram Posts
+                </p><p class="text-sm text-white/72">Social Media Design</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="portfolio-card group relative h-80 cursor-pointer scroll-animate scroll-animate-delay-1 rounded-[1.75rem] border border-white/10 bg-white/7 p-2 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.26)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[1deg] hover:border-cyan-200/30"
+            data-title="Brand Identity"
+            data-images='[
+             "https://cdn.b12.io/client_media/TYuO8o08/e1204b2b-2851-11f1-9426-0242ac110002-uTXTAamV8zNVeJDzKKavP.jpg",
+             "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
+             "https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&q=80",
+             "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80"
+           ]'
+          >
+            <img
+              src="https://cdn.b12.io/client_media/TYuO8o08/e1204b2b-2851-11f1-9426-0242ac110002-uTXTAamV8zNVeJDzKKavP.jpg"
+              alt="Brand Identity"
+              class="w-full h-full rounded-[1.25rem] object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6"
+            >
+              <div>
+                <p class="text-lg font-bold text-[#f8f4ff]">Brand Identity</p><p
+                  class="text-sm text-white/72"
+                >
+                  Complete Branding System
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="portfolio-card group relative h-80 cursor-pointer scroll-animate scroll-animate-delay-2 rounded-[1.75rem] border border-white/10 bg-white/7 p-2 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.26)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[-1deg] hover:border-cyan-200/30"
+            data-title="AI Designs"
+            data-images='[
+             "https://cdn.b12.io/client_media/TYuO8o08/e0f76e7a-2851-11f1-93f7-0242ac110002-aO37nloESmwCtb36z-NRG.jpg",
+             "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+             "https://images.unsplash.com/photo-1676299081847-5a6265030040?w=800&q=80",
+             "https://images.unsplash.com/photo-1684163761883-9a3d4f80920d?w=800&q=80"
+           ]'
+          >
+            <img
+              src="https://cdn.b12.io/client_media/TYuO8o08/e0f76e7a-2851-11f1-93f7-0242ac110002-aO37nloESmwCtb36z-NRG.jpg"
+              alt="AI Post"
+              class="w-full h-full rounded-[1.25rem] object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6"
+            >
+              <div>
+                <p class="text-lg font-bold text-[#f8f4ff]">AI Designs</p><p
+                  class="text-sm text-white/72"
+                >
+                  AI Art Concepts
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="portfolio-card group relative h-80 cursor-pointer scroll-animate scroll-animate-delay-1 rounded-[1.75rem] border border-white/10 bg-white/7 p-2 backdrop-blur-xl shadow-[0_20px_50_rgba(0,0,0,0.26)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[1deg] hover:border-cyan-200/30"
+            data-title="Logo Design"
+            data-images='[
+             "https://cdn.b12.io/client_media/TYuO8o08/e119e57f-2851-11f1-9ac7-0242ac110002-rhgByvFsdBcgVoT-gbW7V.jpg",
+             "https://images.unsplash.com/photo-1541462608141-ad60397d4bc7?w=800&q=80",
+             "https://images.unsplash.com/photo-1572044162444-ad60f128bde2?w=800&q=80",
+             "https://images.unsplash.com/photo-1560157368-946d9c8f7cb6?w=800&q=80"
+           ]'
+          >
+            <img
+              src="https://cdn.b12.io/client_media/TYuO8o08/e119e57f-2851-11f1-9ac7-0242ac110002-rhgByvFsdBcgVoT-gbW7V.jpg"
+              alt="Logo Designs"
+              class="w-full h-full rounded-[1.25rem] object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6"
+            >
+              <div>
+                <p class="text-lg font-bold text-[#f8f4ff]">Logo Design</p><p
+                  class="text-sm text-white/72"
+                >
+                  Brand Logos Collection
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="portfolio-card group relative h-80 cursor-pointer scroll-animate scroll-animate-delay-2 rounded-[1.75rem] border border-white/10 bg-white/7 p-2 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.26)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[-1deg] hover:border-cyan-200/30"
+            data-title="Social Media Feed"
+            data-images='[
+             "https://cdn.b12.io/client_media/TYuO8o08/e146a0c9-2851-11f1-b23a-0242ac110002-qWOBZLwJhY4ahj6cZ-ZnY.jpg",
+             "https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=800&q=80",
+             "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800&q=80",
+             "https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80"
+           ]'
+          >
+            <img
+              src="https://cdn.b12.io/client_media/TYuO8o08/e146a0c9-2851-11f1-b23a-0242ac110002-qWOBZLwJhY4ahj6cZ-ZnY.jpg"
+              alt="Social Media Feed"
+              class="w-full h-full rounded-[1.25rem] object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6"
+            >
+              <div>
+                <p class="text-lg font-bold text-[#f8f4ff]">
+                  Social Media Feed
+                </p><p class="text-sm text-white/72">Cohesive Brand Presence</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="portfolio-card group relative h-80 cursor-pointer scroll-animate scroll-animate-delay-3 rounded-[1.75rem] border border-white/10 bg-white/7 p-2 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.26)] transition-all duration-300 hover:-translate-y-2 hover:rotate-[1deg] hover:border-cyan-200/30"
+            data-title="Poster Design"
+            data-images='[
+             "https://cdn.b12.io/client_media/TYuO8o08/e127b876-2851-11f1-bd39-0242ac110002-KXP9uPv6tlrYsxSzks09m.jpg",
+             "https://images.unsplash.com/photo-1583339734033-5d554273018e?w=800&q=80",
+             "https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=800&q=80",
+             "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80"
+           ]'
+          >
+            <img
+              src="https://cdn.b12.io/client_media/TYuO8o08/e127b876-2851-11f1-bd39-0242ac110002-KXP9uPv6tlrYsxSzks09m.jpg"
+              alt="Poster Design"
+              class="w-full h-full rounded-[1.25rem] object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6"
+            >
+              <div>
+                <p class="text-lg font-bold text-[#f8f4ff]">Poster Design</p><p
+                  class="text-sm text-white/72"
+                >
+                  Event Promotion
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="link-drive flex justify-center w-full my-8">
+        <a
+          href="https://shorturl.at/07zF4"
+          target="_blank"
+          class="text-center cursor-pointer hover:text-cyan-400 transition-colors"
+        >
+          Click For More Design
+        </a>
+      </div>
+    </section>
+    <!-- detail of post -->
+    <div
+      id="portfolio-modal"
+      class="fixed inset-0 z-[100] hidden items-center justify-center p-4 transition-all duration-300 opacity-0 pointer-events-none"
+    >
+      <div
+        class="absolute inset-0 bg-black/90 backdrop-blur-md"
+        id="modal-overlay"
+      >
+      </div>
+      <div
+        class="relative z-10 w-full max-w-4xl bg-[#121212] border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+      >
+        <div
+          class="p-6 border-b border-white/5 flex justify-between items-center"
+        >
+          <h3 id="modal-title" class="text-2xl font-bold text-[#f8f4ff]"></h3>
+          <button id="close-modal" class="p-2 hover:bg-white/10 rounded-full">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              ><line x1="18" y1="6" x2="6" y2="18"></line><line
+                x1="6"
+                y1="6"
+                x2="18"
+                y2="18"></line></svg
+            >
+          </button>
+        </div>
+        <div
+          id="modal-content"
+          class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="mb-12 text-center text-4xl font-bold text-[#f8f4ff] md:text-5xl"
+        >
+          Experience
+        </h2>
+
+        <div class="space-y-6">
+          <!-- Timeline Item 1 -->
+          <div class="flex gap-6 items-start group scroll-animate">
+            <div
+              class="w-3 h-3 rounded-full bg-cyan-200 mt-2 flex-shrink-0 shadow-[0_0_16px_rgba(88,216,255,0.85)]"
+            >
+            </div>
+            <div
+              class="flex-1 rounded-2xl border border-white/10 bg-white/7 p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.24)] transition-all group-hover:-translate-y-1 group-hover:border-cyan-200/30"
+            >
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <h3 class="text-xl font-bold text-[#f8f4ff]">
+                    Freelance Work
+                  </h3>
+                  <p class="text-sm text-white/62">Independent Designer</p>
+                </div>
+                <span class="text-sm font-bold text-[#e9d7ff]">Ongoing</span>
+              </div>
+              <p class="text-white/72">
+                Working with diverse clients including Digital Surgenous,
+                Bhojmandu, Grafias Tech, and various agencies on specialized
+                design projects.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div
+            class="flex gap-6 items-start group scroll-animate scroll-animate-delay-1"
+          >
+            <div
+              class="w-3 h-3 rounded-full bg-cyan-200 mt-2 flex-shrink-0 shadow-[0_0_16px_rgba(88,216,255,0.85)]"
+            >
+            </div>
+            <div
+              class="flex-1 rounded-2xl border border-white/10 bg-white/7 p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.24)] transition-all group-hover:-translate-y-1 group-hover:border-cyan-200/30"
+            >
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <h3 class="text-xl font-bold text-[#f8f4ff]">
+                    Parracity Web
+                  </h3>
+                  <p class="text-sm text-white/62">Junior Graphic Designer</p>
+                </div>
+                <span class="text-sm font-bold text-[#e9d7ff]">2022 – 2023</span
+                >
+              </div>
+              <p class="text-white/72">
+                Collaborated on web design projects, creating UI mockups and
+                visual assets for various client websites and digital products.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div
+            class="flex gap-6 items-start group scroll-animate scroll-animate-delay-2"
+          >
+            <div
+              class="w-3 h-3 rounded-full bg-cyan-200 mt-2 flex-shrink-0 shadow-[0_0_16px_rgba(88,216,255,0.85)]"
+            >
+            </div>
+            <div
+              class="flex-1 rounded-2xl border border-white/10 bg-white/7 p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.24)] transition-all group-hover:-translate-y-1 group-hover:border-cyan-200/30"
+            >
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <h3 class="text-xl font-bold text-[#f8f4ff]">
+                    Rojgarisanjal
+                  </h3>
+                  <p class="text-sm text-white/62">Design Intern</p>
+                </div>
+                <span class="text-sm font-bold text-[#e9d7ff]">2020 – 2022</span
+                >
+              </div>
+              <p class="text-white/72">
+                Started my design career learning fundamental design principles,
+                working on print materials and initial digital design projects.
+              </p>
+            </div>
+          </div>
+
+          <!-- Freelance -->
+          <div
+            class="flex gap-6 items-start group scroll-animate scroll-animate-delay-3"
+          >
+            <div
+              class="w-3 h-3 rounded-full bg-cyan-200 mt-2 flex-shrink-0 shadow-[0_0_16px_rgba(88,216,255,0.85)]"
+            >
+            </div>
+            <div
+              class="flex-1 rounded-2xl border border-white/10 bg-white/7 p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.24)] transition-all group-hover:-translate-y-1 group-hover:border-cyan-200/30"
+            >
+              <div class="flex items-start justify-between mb-2">
+                <div>
+                  <h3 class="text-xl font-bold text-[#f8f4ff]">
+                    AltiPro Adventure
+                  </h3>
+                  <p class="text-sm text-white/62">Graphic Designer</p>
+                </div>
+                <span class="text-sm font-bold text-[#e9d7ff]">2023 – 2025</span
+                >
+              </div>
+              <p class="text-white/72">
+                Created compelling visual content for adventure tourism brand,
+                including promotional materials, social media designs, and brand
+                collateral.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="mb-12 text-center text-4xl font-bold text-[#f8f4ff] md:text-5xl"
+        >
+          Services
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          {
+            services.map((service, index) => (
+              <div
+                class={`rounded-[1.75rem] border border-white/10 bg-white/7 p-8 backdrop-blur-xl transition-all duration-300 group scroll-animate hover:-translate-y-2 hover:border-cyan-200/30 hover:shadow-[0_25px_70px_rgba(0,0,0,0.28)] ${index === 1 ? "scroll-animate-delay-1" : ""} ${index === 2 ? "scroll-animate-delay-2" : ""} ${index === 3 ? "scroll-animate-delay-3" : ""}`}
+              >
+                <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-black/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]">
+                  <img
+                    src={service.icon}
+                    alt={`${service.title} icon`}
+                    class="max-h-10 max-w-10 object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 class="mb-3 text-2xl font-bold text-[#f8f4ff]">
+                  {service.title}
+                </h3>
+                <p class="leading-relaxed text-white/72">
+                  {service.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="mb-12 text-center text-4xl font-bold text-[#f8f4ff] md:text-5xl"
+        >
+          Skills & Tools
+        </h2>
+
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+          {
+            skillTools.map((tool, index) => (
+              <div
+                class={`rounded-2xl border border-white/10 bg-white/7 p-6 text-center backdrop-blur-xl transition-all duration-300 group cursor-pointer scroll-animate hover:-translate-y-2 hover:border-cyan-200/35 hover:shadow-[0_22px_60px_rgba(0,0,0,0.24)] ${index % 4 === 1 ? "scroll-animate-delay-1" : ""} ${index % 4 === 2 ? "scroll-animate-delay-2" : ""} ${index % 4 === 3 ? "scroll-animate-delay-3" : ""}`}
+              >
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-black/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
+                  <img
+                    src={tool.src}
+                    alt={`${tool.name} logo`}
+                    class="max-h-10 max-w-10 object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="font-bold text-[#f8f4ff] group-hover:text-white transition-colors">
+                  {tool.name}
+                </p>
+                <p class="mt-1 text-sm text-white/68">{tool.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2
+          class="mb-4 text-center text-4xl font-bold text-[#f8f4ff] md:text-5xl"
+        >
+          Get In Touch
+        </h2>
+        <p class="text-white/70 text-center mb-12 max-w-2xl mx-auto">
+          Have a project in mind? Let's collaborate and create something amazing
+          together. Reach out through any of the channels below.
+        </p>
+
+        <!-- Contact Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <!-- Viber -->
+          <div
+            class="rounded-2xl border border-white/10 bg-white/7 p-6 text-center backdrop-blur-xl transition-all group scroll-animate hover:-translate-y-2 hover:border-cyan-200/30 hover:shadow-[0_22px_60px_rgba(0,0,0,0.24)] duration-300"
+          >
+            <p class="mb-2 text-lg font-bold text-[#f8f4ff]">Viber</p>
+            <p class="text-white/68">Tap below to start a Viber chat</p>
+            <a
+              href="viber://contact?number=9779840034076"
+              class="text-white/90 hover:text-white transition-colors mt-2 inline-block"
+            >
+              Click to Chat
+            </a>
+          </div>
+
+          <!-- WhatsApp -->
+          <div
+            class="rounded-2xl border border-white/10 bg-white/7 p-6 text-center backdrop-blur-xl transition-all group scroll-animate scroll-animate-delay-1 hover:-translate-y-2 hover:border-cyan-200/30 hover:shadow-[0_22px_60px_rgba(0,0,0,0.24)] duration-300"
+          >
+            <p class="mb-2 text-lg font-bold text-[#f8f4ff]">WhatsApp</p>
+            <p class="text-white/68">Tap below to message on WhatsApp</p>
+            <a
+              href="https://wa.me/9779840034076"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-block text-white/90 hover:text-white transition-colors"
+            >
+              Click to Chat
+            </a>
+          </div>
+
+          <!-- Email & Call -->
+          <div
+            class="rounded-2xl border border-white/10 bg-white/7 p-6 text-center backdrop-blur-xl transition-all group scroll-animate scroll-animate-delay-2 hover:-translate-y-2 hover:border-cyan-200/30 hover:shadow-[0_22px_60px_rgba(0,0,0,0.24)] duration-300"
+          >
+            <p class="mb-2 text-lg font-bold text-[#f8f4ff]">Email & Call</p>
+            <p class="text-white/68">Tap below to email or call directly</p>
+            <a
+              href="mailto:anupcreation8@gmail.com"
+              class="mt-2 block text-white/90 hover:text-white transition-colors"
+            >
+              Click to Contact
+            </a>
+            <a
+              href="tel:+9779840034076"
+              class="mt-2 inline-block text-white/90 hover:text-white transition-colors"
+            >
+              Click to Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </body>
+  <script>
+    const modal = document.getElementById("portfolio-modal");
+    const cards = document.querySelectorAll(".portfolio-card");
+    const closeBtn = document.getElementById("close-modal");
+    const overlay = document.getElementById("modal-overlay");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        // 1. Get data from the clicked card
+        const title = card.getAttribute("data-title");
+        // JSON.parse turns your text list into a real JavaScript array
+        const images = JSON.parse(card.getAttribute("data-images"));
+        const content = document.getElementById("modal-content");
+
+        // 2. Set the Title
+        document.getElementById("modal-title").innerText = title;
+
+        // 3. Inject the images into the grid
+        content.innerHTML = images
+          .map(
+            (src) => `
+        <img src="${src}" class="w-full rounded-xl border border-white/10 shadow-lg object-cover aspect-square" loading="lazy" />
+      `,
+          )
+          .join("");
+
+        // 4. Show the Modal
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => {
+          modal.classList.remove("opacity-0", "pointer-events-none");
+        }, 10);
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    // Function to close the modal
+    const close = () => {
+      modal.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 300);
+      document.body.style.overflow = "";
+    };
+
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", close);
+
+    // Optional: Close on Escape key for better UX
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+  </script>
+</html>
